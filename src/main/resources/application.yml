@@ -1,15 +1,39 @@
+# Every setting can be overridden with the environment variable shown in the placeholder (see .env.example).
 spring:
   application:
-    name: graphql-todo-app
+    name: poc-graphql-simple-blog
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+  graphql:
+    path: /graphql
+    graphiql:
+      enabled: false
+    schema:
+      introspection:
+        enabled: ${GRAPHQL_INTROSPECTION:false}
+    cors:
+      # No wildcard: only the dev servers of the sample clients by default.
+      allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:4200}
+      allowed-methods: POST
+      allowed-headers: content-type
+
 server:
-  port: 9001
-graphql:
-  servlet:
-    mapping: /graphql
-    enabled: true
-    corsEnabled: true
-graphiql:
-  mapping: /graphiql
-  endpoint: /graphql
-  enabled: true
-  pageTitle: GraphiQL
+  port: ${PORT:9001}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  upstream:
+    url: ${UPSTREAM_API_URL:https://jsonplaceholder.typicode.com}
+    timeout: ${UPSTREAM_TIMEOUT_MS:5000}ms
+  graphql:
+    max-query-depth: ${MAX_QUERY_DEPTH:10}
+    max-body-size: ${MAX_BODY_KB:100}KB

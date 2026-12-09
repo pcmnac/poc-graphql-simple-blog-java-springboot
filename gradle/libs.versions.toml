@@ -1,0 +1,10 @@
+# Every version is exact. Spring Boot's BOM (platform) pins everything else it manages
+# (Spring GraphQL, graphql-java, Jackson, JUnit, Mockito, ...).
+[versions]
+spring-boot = "4.2.0"
+spotless = "8.12.0"
+google-java-format = "2.0.0"
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
